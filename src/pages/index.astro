@@ -1,0 +1,17 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import HomeHero from '../components/sections/HomeHero.astro';
+import ProgramCards from '../components/sections/ProgramCards.astro';
+import WhyTNT from '../components/sections/WhyTNT.astro';
+import StudentResultsCarousel from '../components/sections/StudentResultsCarousel.astro';
+import TeacherCarousel from '../components/sections/TeacherCarousel.astro';
+import FinalCTA from '../components/shared/FinalCTA.astro';
+---
+<PageLayout title="Trang chủ">
+  <HomeHero />
+  <ProgramCards />
+  <WhyTNT />
+  <StudentResultsCarousel />
+  <TeacherCarousel />
+  <FinalCTA source="Trang chủ" showCourseSelect />
+</PageLayout>

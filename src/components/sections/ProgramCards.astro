@@ -1,0 +1,77 @@
+---
+import { Image } from 'astro:assets';
+import ieltsImg from '../../assets/banner/ielts-course-card.png';
+import kidsImg from '../../assets/banner/4kn-course-card.png';
+import espeakImg from '../../assets/banner/espeak-course-card.png';
+import bgImg from '../../assets/banner/course-background.png';
+
+const programs = [
+  {
+    name: 'IELTS',
+    tagline: 'Dành cho học sinh cấp 3, sinh viên',
+    href: '/ielts',
+    badge: 'Offline',
+    badgeBg: 'bg-brand-blue',
+    image: ieltsImg,
+    alt: 'Lớp luyện thi IELTS tại T&T Education',
+  },
+  {
+    name: '4 Kỹ Năng',
+    tagline: 'Dành cho học sinh cấp 1 và 2',
+    href: '/4kn',
+    badge: 'Offline',
+    badgeBg: 'bg-brand-blue',
+    image: kidsImg,
+    alt: 'Lớp tiếng Anh 4KN cho trẻ em tại T&T Education',
+  },
+  {
+    name: 'E-Speak',
+    tagline: 'Học 1-1 với giáo viên nước ngoài',
+    href: '/e-speak',
+    badge: 'Online',
+    badgeBg: 'bg-brand-orange-red',
+    image: espeakImg,
+    alt: 'Học 1-1 online với giáo viên nước ngoài — E-Speak',
+  },
+];
+---
+
+<section id="chuong-trinh" class="relative py-5 lg:py-8 px-5 overflow-hidden">
+  <Image src={bgImg} alt="" aria-hidden="true" loading="lazy" width={1440}
+    class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none" />
+  <div class="relative max-w-screen-xl mx-auto">
+    <h2 class="tnt-section-title text-center mb-4 lg:mb-6">
+      CHƯƠNG TRÌNH TẠI ANH NGỮ T&T EDU
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {programs.map(p => (
+        <a href={p.href} class="group relative block aspect-[2/1] md:aspect-[4/3] overflow-hidden rounded-2xl">
+          <Image
+            src={p.image}
+            alt={p.alt}
+            width={800}
+            class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            loading="lazy"
+          />
+
+          <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(12,40,123,0.85) 0%, transparent 55%)" />
+
+          <div class="absolute bottom-0 left-0 right-0 p-5 sm:p-6">
+            <span class={`text-xs font-bold text-white px-3 py-1 rounded-full mb-3 inline-block ${p.badgeBg}`}>
+              {p.badge}
+            </span>
+            <h3 class="text-xl font-bold leading-tight text-white mb-1">{p.name}</h3>
+            <div class="hidden md:flex items-center justify-between gap-3">
+              <p class="text-sm leading-relaxed text-white/80">{p.tagline}</p>
+              <span class="w-7 h-7 shrink-0 rounded-full border border-white/50 flex items-center justify-center text-xs text-white
+                           group-hover:bg-white group-hover:border-white group-hover:text-brand-navy transition-all duration-300">
+                →
+              </span>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

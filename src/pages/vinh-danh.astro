@@ -1,0 +1,40 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import BangVangHero from '../components/sections/bangvang/BangVangHero.astro';
+import BangVangGallery from '../components/sections/bangvang/BangVangGallery.astro';
+import FinalCTA from '../components/shared/FinalCTA.astro';
+
+const ieltsModules = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/ielts/feedback/*.jpg',
+  { eager: true }
+);
+const transcriptModules = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/ielts/transcript/*.jpg',
+  { eager: true }
+);
+const kidsModules = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/4kn/*.png',
+  { eager: true }
+);
+
+const ieltsImages = [
+  ...Object.values(ieltsModules).map(m => ({ src: m.default, cat: 'ielts' as const })),
+  ...Object.values(transcriptModules).map(m => ({ src: m.default, cat: 'ielts' as const })),
+];
+
+const kidsImages = Object.entries(kidsModules)
+  .sort(([a], [b]) => {
+    const nA = parseInt(a.match(/(\d+)\.png$/)?.[1] ?? '0');
+    const nB = parseInt(b.match(/(\d+)\.png$/)?.[1] ?? '0');
+    return nA - nB;
+  })
+  .map(([, m]) => ({ src: m.default, cat: 'kids' as const }));
+
+const totalCount = ieltsImages.length + kidsImages.length;
+---
+
+<PageLayout title="Bảng Vàng Vinh Danh" description="Thành tích và phản hồi từ học viên T&T Education SkillUp — IELTS, 4 kỹ năng và E-Speak.">
+  <BangVangHero totalCount={totalCount} />
+  <BangVangGallery {ieltsImages} {kidsImages} />
+  <FinalCTA source="Bảng Vàng" showCourseSelect />
+</PageLayout>

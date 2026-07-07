@@ -1,0 +1,47 @@
+---
+const faqs = [
+  {
+    q: 'Chi phí học IELTS tại T&T là bao nhiêu?',
+    a: 'Học phí phụ thuộc vào trình độ hiện tại, mục tiêu band điểm và lộ trình học của từng học viên. Sau khi kiểm tra đầu vào, đội ngũ tư vấn sẽ đề xuất chương trình phù hợp và cung cấp thông tin học phí chi tiết.',
+  },
+  {
+    q: 'Học từ mất gốc đến IELTS mất bao lâu?',
+    a: 'Thời gian học phụ thuộc vào trình độ hiện tại và mục tiêu của mỗi học viên. Sau bài kiểm tra đầu vào, chúng tôi sẽ xây dựng lộ trình cá nhân hóa để giúp học viên tiến bộ hiệu quả nhất.',
+  },
+  {
+    q: 'Tôi có thể tự học IELTS ở nhà không?',
+    a: 'Hoàn toàn có thể. Tuy nhiên, nhiều học viên gặp khó khăn trong việc xây dựng lộ trình, sửa lỗi sai và duy trì động lực học tập. Việc có giáo viên đồng hành sẽ giúp tiết kiệm thời gian và tránh học sai phương pháp.',
+  },
+  {
+    q: 'T&T xây dựng lộ trình học như thế nào?',
+    a: 'Mỗi học viên sẽ được đánh giá trình độ đầu vào để xác định điểm mạnh, điểm yếu và mục tiêu band điểm. Từ đó, trung tâm xây dựng lộ trình học tập phù hợp thay vì áp dụng một chương trình giống nhau cho tất cả học viên.',
+  },
+  {
+    q: 'T&T có cam kết đầu ra không?',
+    a: 'Chúng tôi cam kết về chất lượng giảng dạy, lộ trình học tập rõ ràng và sự đồng hành xuyên suốt quá trình học. Kết quả cuối cùng phụ thuộc vào nhiều yếu tố như trình độ đầu vào, mức độ tham gia học tập và sự nỗ lực của từng học viên.',
+  },
+  {
+    q: 'Học viên được theo dõi tiến độ như thế nào?',
+    a: 'Giáo viên thường xuyên đánh giá kết quả học tập, theo dõi sự tiến bộ của từng kỹ năng và đưa ra kế hoạch cải thiện phù hợp. Phụ huynh và học viên cũng được cập nhật tình hình học tập trong suốt quá trình học.',
+  },
+];
+---
+
+<section class="py-12 lg:py-20 px-4 bg-gray-50">
+  <div class="max-w-3xl mx-auto">
+    <h2 class="tnt-section-title text-center mb-8 lg:mb-12">
+      Câu hỏi thường gặp
+    </h2>
+    <div class="space-y-4">
+      {faqs.map(faq => (
+        <details class="bg-white rounded-xl shadow-sm border border-gray-100 group">
+          <summary class="tnt-faq-question flex items-center justify-between px-6 py-4 cursor-pointer list-none">
+            {faq.q}
+            <span class="text-brand-blue ml-4 transition-transform group-open:rotate-180 flex-shrink-0">▼</span>
+          </summary>
+          <div class="tnt-faq-answer px-6 pb-5">{faq.a}</div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

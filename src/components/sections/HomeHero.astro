@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+import Carousel from '../ui/Carousel.astro';
+import ieltsHorizontalBanner from '../../assets/banner/ielts-hero-horizontal.png';
+import ieltsSquareBanner from '../../assets/banner/ielts-hero-square.png';
+import fourKnHorizontalBanner from '../../assets/banner/4kn-hero-horizontal.png';
+import fourKnSquareBanner from '../../assets/banner/4kn-hero-square.png';
+import espeakHorizontalBanner from '../../assets/banner/espeak-hero-horizontal.png';
+import espeakSquareBanner from '../../assets/banner/espeak-hero-square.png';
+
+const desktopSlides = [
+  { image: ieltsHorizontalBanner, alt: 'TNT IELTS' },
+  { image: fourKnHorizontalBanner, alt: 'TNT 4KN' },
+  { image: espeakHorizontalBanner, alt: 'TNT E-Speak' },
+];
+
+const mobileSlides = [
+  { image: ieltsSquareBanner, alt: 'TNT IELTS' },
+  { image: fourKnSquareBanner, alt: 'TNT 4KN' },
+  { image: espeakSquareBanner, alt: 'TNT E-Speak' },
+];
+---
+
+<div class="hidden lg:block">
+  <Carousel interval={5000} class="w-full">
+    {desktopSlides.map((slide, i) => (
+      <div class="min-w-full">
+        <Image
+          src={slide.image}
+          alt={slide.alt}
+          width={1440}
+          class="w-full h-full object-cover"
+          loading={i === 0 ? 'eager' : 'lazy'}
+          fetchpriority={i === 0 ? 'high' : 'auto'}
+        />
+      </div>
+    ))}
+  </Carousel>
+</div>
+
+<div class="block lg:hidden">
+  <Carousel interval={5000} class="w-full">
+    {mobileSlides.map((slide, i) => (
+      <div class="min-w-full">
+        <Image
+          src={slide.image}
+          alt={slide.alt}
+          width={750}
+          class="w-full"
+          loading={i === 0 ? 'eager' : 'lazy'}
+          fetchpriority={i === 0 ? 'high' : 'auto'}
+        />
+      </div>
+    ))}
+  </Carousel>
+</div>

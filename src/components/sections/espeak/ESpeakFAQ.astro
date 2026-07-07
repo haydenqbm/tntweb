@@ -1,0 +1,47 @@
+---
+const faqs = [
+  {
+    q: 'Học online có hiệu quả bằng học trực tiếp không?',
+    a: 'Nếu được hướng dẫn đúng cách, học online hoàn toàn có thể mang lại hiệu quả tương đương hoặc tốt hơn. Với E-Speak, học viên được tương tác trực tiếp với giáo viên trong lớp quy mô nhỏ hoặc 1-1, đảm bảo thời lượng thực hành nói tối đa.',
+  },
+  {
+    q: 'Chất lượng giáo viên nước ngoài có đảm bảo không?',
+    a: 'Tất cả giáo viên đều trải qua quy trình tuyển chọn và đánh giá chuyên môn trước khi giảng dạy. Trung tâm ưu tiên giáo viên có kinh nghiệm làm việc với trẻ em và khả năng tạo môi trường học tập tích cực, khuyến khích học viên giao tiếp.',
+  },
+  {
+    q: 'Con tôi nhút nhát, ít nói có học được không?',
+    a: 'Đây là một trong những lý do nhiều phụ huynh lựa chọn E-Speak. Giáo viên sẽ đồng hành và tạo môi trường an toàn để học viên tự tin giao tiếp từng bước, thay vì tạo áp lực phải nói ngay từ đầu.',
+  },
+  {
+    q: 'Con cần trình độ tiếng Anh như thế nào để bắt đầu?',
+    a: 'Không cần trình độ đầu vào cụ thể. Học viên sẽ được đánh giá năng lực trước khi xếp lớp để đảm bảo học đúng cấp độ và có lộ trình phù hợp.',
+  },
+  {
+    q: 'Cần chuẩn bị gì để học?',
+    a: 'Học viên chỉ cần máy tính hoặc máy tính bảng có kết nối internet ổn định, tai nghe và một không gian học tập yên tĩnh để tham gia lớp học hiệu quả.',
+  },
+  {
+    q: 'Học phí chương trình E-Speak như thế nào?',
+    a: 'Học phí phụ thuộc vào hình thức học, trình độ hiện tại và mục tiêu của từng học viên. Phụ huynh vui lòng để lại thông tin để được đánh giá trình độ và tư vấn lộ trình học phù hợp trước khi nhận báo giá chi tiết.',
+  },
+];
+---
+
+<section class="py-12 lg:py-20 px-4 bg-gray-50">
+  <div class="max-w-3xl mx-auto">
+    <h2 class="tnt-section-title text-center mb-8 lg:mb-12">
+      Câu hỏi thường gặp
+    </h2>
+    <div class="space-y-4">
+      {faqs.map(faq => (
+        <details class="bg-white rounded-xl shadow-sm border border-gray-100 group">
+          <summary class="tnt-faq-question flex items-center justify-between px-6 py-4 cursor-pointer list-none">
+            {faq.q}
+            <span class="text-brand-blue ml-4 transition-transform group-open:rotate-180 flex-shrink-0">▼</span>
+          </summary>
+          <div class="tnt-faq-answer px-6 pb-5">{faq.a}</div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

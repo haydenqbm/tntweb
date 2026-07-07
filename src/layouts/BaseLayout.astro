@@ -1,0 +1,97 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const {
+  title,
+  description = 'T&T Education SkillUp — Trung tâm tiếng Anh tại Hà Nội',
+} = Astro.props;
+---
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,700&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+    <title>{title} | T&T Education SkillUp</title>
+  </head>
+  <body>
+    <slot />
+    <script>
+      const ampersandClass = 'heading-ampersand';
+      const headingSelector = 'h1, h2, h3, h4, h5, h6';
+
+      const wrapHeadingAmpersands = () => {
+        document.querySelectorAll(headingSelector).forEach((heading) => {
+          const walker = document.createTreeWalker(
+            heading,
+            NodeFilter.SHOW_TEXT,
+            {
+              acceptNode(node) {
+                const parent = node.parentElement;
+
+                if (!node.nodeValue?.includes('&')) {
+                  return NodeFilter.FILTER_REJECT;
+                }
+
+                if (parent?.closest(`.${ampersandClass}`)) {
+                  return NodeFilter.FILTER_REJECT;
+                }
+
+                return NodeFilter.FILTER_ACCEPT;
+              },
+            },
+          );
+
+          const textNodes = [];
+          let currentNode = walker.nextNode();
+
+          while (currentNode) {
+            textNodes.push(currentNode);
+            currentNode = walker.nextNode();
+          }
+
+          textNodes.forEach((textNode) => {
+            const fragment = document.createDocumentFragment();
+            const parts = textNode.nodeValue?.split('&') ?? [];
+
+            parts.forEach((part, index) => {
+              if (part) {
+                fragment.append(document.createTextNode(part));
+              }
+
+              if (index < parts.length - 1) {
+                const ampersand = document.createElement('span');
+                ampersand.className = ampersandClass;
+                ampersand.textContent = '&';
+                fragment.append(ampersand);
+              }
+            });
+
+            textNode.replaceWith(fragment);
+          });
+        });
+      };
+
+      wrapHeadingAmpersands();
+      document.addEventListener('astro:page-load', wrapHeadingAmpersands);
+    </script>
+  </body>
+</html>

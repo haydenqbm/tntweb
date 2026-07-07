@@ -1,0 +1,75 @@
+---
+import { Image } from 'astro:assets';
+
+interface Props {
+  images: ImageMetadata[];
+  titleHighlighted?: string;
+  titlePlain?: string;
+  subtitle?: string;
+}
+const {
+  images,
+  titleHighlighted = 'Bảng vàng',
+  titlePlain = ' vinh danh',
+  subtitle = 'Hàng trăm học viên đã đạt mục tiêu tại Anh Ngữ T&T.',
+} = Astro.props;
+
+const allImages = [...images, ...images]; // duplicate for seamless infinite loop
+---
+
+<section class="xpx-4 bg-white">
+  <div class="py-4 max-w-screen-xl mx-auto">
+    <div class="flex items-center justify-center gap-3 sm:gap-5 mb-2 lg:mb-3">
+      <div class="h-[1.5px] w-8 sm:w-14 bg-gradient-to-r from-transparent to-brand-navy/50 rounded-full shrink-0"></div>
+      <h2 class="tnt-section-title text-center">
+        <span
+          class="inline-block rounded-xl align-middle"
+          style="background: var(--grad-warm); padding: 3px;"
+        ><span class="inline-block bg-white rounded-lg px-4 py-2 text-brand-navy leading-tight">{titleHighlighted}</span></span>
+        <span class="text-brand-navy">{titlePlain}</span>
+      </h2>
+      <div class="h-[1.5px] w-8 sm:w-14 bg-gradient-to-l from-transparent to-brand-navy/50 rounded-full shrink-0"></div>
+    </div>
+    <p class="tnt-section-subtitle text-center mb-4 lg:mb-6">{subtitle}</p>
+
+    <!-- Mobile: 2 visible | SM: 3 visible | LG: 5 visible -->
+    <div class="results-carousel flex overflow-hidden gap-3">
+      {allImages.map((img, i) => (
+        <div class="flex-shrink-0 w-[calc(50%-6px)] sm:w-[calc(33.333%-8px)] lg:w-[calc(20%-9.6px)]">
+          <Image
+            src={img}
+            alt="Kết quả học viên"
+            width={300}
+            class="w-full rounded-lg"
+            loading={i < 5 ? 'eager' : 'lazy'}
+          />
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.results-carousel').forEach((track) => {
+    const card = track.firstElementChild as HTMLElement;
+    if (!card) return;
+    const originalCount = track.children.length / 2;
+
+    function getStep(): number {
+      const gap = parseFloat(getComputedStyle(track).gap) || 12;
+      return card.offsetWidth + gap;
+    }
+
+    setInterval(() => {
+      const step = getStep();
+      const next = track.scrollLeft + step;
+      track.scrollTo({ left: next, behavior: 'smooth' });
+
+      setTimeout(() => {
+        if (track.scrollLeft >= step * originalCount) {
+          track.scrollLeft -= step * originalCount;
+        }
+      }, 550);
+    }, 1000);
+  });
+</script>

@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import Carousel from '../../ui/Carousel.astro';
+import desktopBanner from '../../../assets/banner/4kn-hero-horizontal.png';
+import mobileBanner from '../../../assets/banner/4kn-hero-square.png';
+---
+
+<div class="hidden lg:block">
+  <Carousel interval={5000} class="w-full">
+    {[0, 1, 2].map((_, i) => (
+      <div class="min-w-full">
+        <Image
+          src={desktopBanner}
+          alt=""
+          width={1440}
+          class="w-full h-full object-cover"
+          loading={i === 0 ? 'eager' : 'lazy'}
+          fetchpriority={i === 0 ? 'high' : 'auto'}
+        />
+      </div>
+    ))}
+  </Carousel>
+</div>
+
+<div class="block lg:hidden">
+  <Carousel interval={5000} class="w-full">
+    {[0, 1, 2].map((_, i) => (
+      <div class="min-w-full">
+        <Image
+          src={mobileBanner}
+          alt=""
+          width={750}
+          class="w-full"
+          loading={i === 0 ? 'eager' : 'lazy'}
+          fetchpriority={i === 0 ? 'high' : 'auto'}
+        />
+      </div>
+    ))}
+  </Carousel>
+</div>

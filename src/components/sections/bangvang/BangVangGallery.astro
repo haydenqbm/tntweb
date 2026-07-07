@@ -1,0 +1,93 @@
+---
+import gridBg from '../../../assets/banner/course-background.png';
+
+interface Props {
+  ieltsImages: { src: ImageMetadata; cat: 'ielts' }[];
+  kidsImages:  { src: ImageMetadata; cat: 'kids'  }[];
+}
+const { ieltsImages, kidsImages } = Astro.props;
+
+// Interleave for visual variety
+const allImages: { src: ImageMetadata; cat: 'ielts' | 'kids' }[] = [];
+const maxLen = Math.max(ieltsImages.length, kidsImages.length);
+for (let i = 0; i < maxLen; i++) {
+  if (i < ieltsImages.length) allImages.push(ieltsImages[i]);
+  if (i < kidsImages.length)  allImages.push(kidsImages[i]);
+}
+---
+
+<section
+  class="py-12 lg:py-20 px-4 w-full"
+  style={`background-image:url(${gridBg.src}); background-repeat:repeat-y; background-size:100% auto;`}
+>
+  <div class="max-w-screen-xl mx-auto">
+
+    <!-- Header -->
+    <div class="text-center mb-10">
+      <h2 class="tnt-section-title mb-0">Thành tích & Phản hồi học viên</h2>
+    </div>
+
+    <!-- Filter pills -->
+    <div class="flex gap-3 justify-center mb-10 flex-wrap">
+      <button
+        data-filter="all"
+        class="gallery-filter px-5 py-2 rounded-full text-sm font-semibold transition-colors bg-brand-blue text-white"
+      >
+        Tất cả ({allImages.length})
+      </button>
+      <button
+        data-filter="ielts"
+        class="gallery-filter px-5 py-2 rounded-full text-sm font-semibold transition-colors bg-white/80 text-gray-600 hover:bg-white"
+      >
+        IELTS ({ieltsImages.length})
+      </button>
+      <button
+        data-filter="kids"
+        class="gallery-filter px-5 py-2 rounded-full text-sm font-semibold transition-colors bg-white/80 text-gray-600 hover:bg-white"
+      >
+        4 Kỹ năng ({kidsImages.length})
+      </button>
+    </div>
+
+    <!-- Masonry grid -->
+    <div class="columns-2 sm:columns-3 lg:columns-4 xl:columns-5 gap-3">
+      {allImages.map(item => (
+        <div class="gallery-item break-inside-avoid mb-3" data-cat={item.cat}>
+          <img
+            src={item.src.src}
+            width={item.src.width}
+            height={item.src.height}
+            loading="lazy"
+            decoding="async"
+            class="w-full rounded-xl shadow-sm hover:shadow-md transition-shadow"
+            alt=""
+          />
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<script>
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>('.gallery-filter');
+  const items = document.querySelectorAll<HTMLElement>('.gallery-item');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter!;
+
+      filterBtns.forEach(b => {
+        b.classList.remove('bg-brand-blue', 'text-white');
+        b.classList.add('bg-white/80', 'text-gray-600');
+      });
+      btn.classList.add('bg-brand-blue', 'text-white');
+      btn.classList.remove('bg-white/80', 'text-gray-600');
+
+      items.forEach(item => {
+        const show = filter === 'all' || item.dataset.cat === filter;
+        item.style.display = show ? '' : 'none';
+      });
+    });
+  });
+</script>

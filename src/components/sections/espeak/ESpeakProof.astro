@@ -1,0 +1,16 @@
+---
+import ResultsCarousel from '../../shared/ResultsCarousel.astro';
+
+const imageModules = import.meta.glob<{ default: ImageMetadata }>(
+  '../../../assets/ielts/feedback/*.jpg',
+  { eager: true }
+);
+const images = Object.values(imageModules).map(m => m.default);
+---
+
+<ResultsCarousel
+  {images}
+  titleHighlighted="Học viên"
+  titlePlain=" nói gì?"
+  subtitle="Từ những học viên nhút nhát đến những bạn tự tin giao tiếp với người nước ngoài."
+/>

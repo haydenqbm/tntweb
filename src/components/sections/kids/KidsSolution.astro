@@ -1,0 +1,41 @@
+---
+import MethodSection from '../../shared/MethodSection.astro';
+import img1 from '../../../assets/class-pictures/12.png';
+import img2 from '../../../assets/class-pictures/13.png';
+import img3 from '../../../assets/class-pictures/14.png';
+import img4 from '../../../assets/class-pictures/15.png';
+
+const usps = [
+  {
+    badge: 'L',
+    title: 'Nghe',
+    desc: 'Các con luyện nghe theo các chủ đề và tình huống thực tế phù hợp với từng cấp độ Cambridge, giúp xây dựng nền tảng ngôn ngữ và phản xạ từ sớm.',
+    img: img1,
+  },
+  {
+    badge: 'S',
+    title: 'Nói',
+    desc: 'Các con được thực hành giao tiếp thường xuyên, phát triển sự tự tin, khả năng trình bày và trao đổi ý kiến bằng tiếng Anh',
+    img: img2,
+  },
+  {
+    badge: 'R',
+    title: 'Đọc',
+    desc: 'Các bài đọc được thiết kế theo độ tuổi và trình độ, giúp mở rộng vốn từ, kiến thức và khả năng tư duy bằng tiếng Anh.',
+    img: img3,
+  },
+  {
+    badge: 'W',
+    title: 'Viết',
+    desc: 'Các con từng bước phát triển kỹ năng diễn đạt, viết câu, viết đoạn và viết học thuật theo chuẩn Cambridge quốc tế.',
+    img: img4,
+  },
+];
+---
+
+<MethodSection
+  titleMain="Học tiếng Anh"
+  titleAccent="toàn diện"
+  subtitle="Phát triển đồng thời Nghe - Nói - Đọc - Viết theo từng giai đoạn trưởng thành của các con."
+  {usps}
+/>

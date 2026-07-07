@@ -1,0 +1,63 @@
+---
+import { Icon } from 'astro-icon/components';
+import desktopBg from '../../../assets/banner/bang-vang-background.png';
+import mobileBg from '../../../assets/banner/bang-vang-square-background.png';
+
+interface Props {
+  totalCount: number;
+}
+const { totalCount } = Astro.props;
+
+const stats = [
+  { icon: 'tabler:trophy',       value: `${totalCount}`, label: 'Thành tích được vinh danh' },
+  { icon: 'tabler:target',       value: '500+',          label: 'Học viên đã đồng hành' },
+  { icon: 'tabler:star-filled',  value: '8.5',           label: 'IELTS cao nhất' },
+  { icon: 'tabler:heart-filled', value: '98%',           label: 'Phụ huynh hài lòng' },
+];
+---
+
+<section class="relative w-full">
+  <!-- Background images — natural aspect ratio drives section height, no clipping -->
+  <img
+    src={desktopBg.src}
+    width={desktopBg.width}
+    height={desktopBg.height}
+    class="w-full hidden lg:block"
+    alt=""
+    aria-hidden="true"
+    loading="eager"
+  />
+  <img
+    src={mobileBg.src}
+    width={mobileBg.width}
+    height={mobileBg.height}
+    class="w-full lg:hidden"
+    alt=""
+    aria-hidden="true"
+    loading="eager"
+  />
+
+  <!-- Content overlay -->
+  <div class="absolute inset-0 flex flex-col items-center justify-center px-4">
+    <div class="max-w-screen-xl mx-auto w-full text-center">
+
+      <h1 class="tnt-section-title-inverse text-4xl sm:text-5xl lg:text-6xl xl:text-7xl mb-4 lg:mb-8">
+        BẢNG VÀNG<br class="lg:hidden" /> VINH DANH
+      </h1>
+
+      <!-- Stats: hidden on mobile/tablet, row on desktop -->
+      <div class="hidden lg:flex flex-wrap justify-center gap-8">
+        {stats.map(s => (
+          <div class="flex items-center gap-3">
+            <Icon name={s.icon} class="w-9 h-9 text-yellow-400 flex-shrink-0" />
+            <div class="text-left">
+              <div class="text-3xl font-extrabold text-yellow-400 leading-tight">{s.value}</div>
+              <div class="text-sm text-white/80 leading-tight">{s.label}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+    </div>
+  </div>
+</section>

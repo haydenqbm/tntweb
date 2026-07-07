@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets';
+import founderImg from '../../../assets/banner/card-founder.jpg';
+---
+
+<section class="py-12 lg:py-20 px-4 bg-white">
+  <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-12 items-center">
+    <Image src={founderImg} alt="Người sáng lập TNT Education" class="w-full h-80 object-cover rounded-2xl" />
+    <div>
+      <p class="tnt-kicker text-brand-blue mb-2">
+        Chuyện của chúng tôi
+      </p>
+      <h2 class="tnt-panel-title mb-4">
+        Điểm số không phải đích đến. Đó là kết quả của một phương pháp học đúng.
+      </h2>
+      <p class="tnt-card-body mb-4">
+        Anh Ngữ T&T được xây dựng với niềm tin rằng IELTS không chỉ là một kỳ thi, mà là hành trình phát triển năng lực tiếng Anh thực sự. Thay vì chạy theo mẹo làm bài, chúng tôi tập trung vào nền tảng vững chắc, lộ trình rõ ràng và sự đồng hành sát sao của giáo viên.
+      </p>
+      <p class="tnt-card-body mb-6">
+        Khi học đúng cách, sự tự tin sẽ đến trước. Và điểm số sẽ theo sau.
+      </p>
+      <div class="flex gap-8">
+        <div class="text-center">
+          <p class="tnt-stat-value text-brand-blue">500+</p>
+          <p class="text-xs text-gray-500 mt-1">Học viên IELTS</p>
+        </div>
+        <div class="text-center">
+          <p class="tnt-stat-value text-brand-blue">7.0</p>
+          <p class="text-xs text-gray-500 mt-1">IELTS trung bình</p>
+        </div>
+        <div class="text-center">
+          <p class="tnt-stat-value text-brand-blue">5+</p>
+          <p class="text-xs text-gray-500 mt-1">Năm kinh nghiệm</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

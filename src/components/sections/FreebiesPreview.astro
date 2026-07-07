@@ -1,0 +1,34 @@
+---
+import Button from '../ui/Button.astro';
+
+const previews = [
+  { title: 'Lorem ipsum tài liệu luyện IELTS', tag: 'IELTS', desc: 'Lorem ipsum miễn phí cho học viên luyện thi.' },
+  { title: 'Lorem ipsum từ vựng cho trẻ', tag: 'Kids', desc: 'Lorem ipsum phù hợp lứa tuổi 6–12.' },
+  { title: 'Lorem ipsum hướng dẫn học online', tag: 'E-Speak', desc: 'Lorem ipsum học 1-1 hiệu quả với giáo viên nước ngoài.' },
+];
+---
+
+<section class="py-6 lg:py-12 px-4 bg-white">
+  <div class="max-w-screen-xl mx-auto">
+    <h2 class="tnt-section-title text-center mb-2 lg:mb-3">
+      Tài liệu miễn phí
+    </h2>
+    <p class="tnt-section-subtitle text-center max-w-xl mx-auto mb-5 lg:mb-8">
+      Lorem ipsum T&T là trung tâm đào tạo tiếng Anh chia sẻ kiến thức thực sự.
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-4 lg:mb-6">
+      {previews.map(item => (
+        <div class="border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow">
+          <span class="text-xs font-bold bg-blue-50 text-brand-blue px-3 py-1 rounded-full">{item.tag}</span>
+          <h3 class="tnt-card-title mt-3 mb-2">{item.title}</h3>
+          <p class="tnt-card-body">{item.desc}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="text-center">
+      <Button href="/blog" variant="outline" size="md">Xem tất cả tài liệu →</Button>
+    </div>
+  </div>
+</section>

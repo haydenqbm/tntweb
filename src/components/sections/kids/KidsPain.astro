@@ -1,0 +1,36 @@
+---
+import problemBg from '../../../assets/banner/problem-framing-background.png';
+const pains = [
+  {
+    title: 'Chỉ học để làm bài',
+    desc: 'Nhiều chương trình tập trung vào ngữ pháp và bài tập, trong khi kỹ năng giao tiếp ít được rèn luyện.',
+  },
+  {
+    title: 'Thiếu cơ hội sử dụng tiếng Anh',
+    desc: 'Biết từ vựng và cấu trúc câu chưa đủ, học viên cần được luyện tập thường xuyên để hình thành phản xạ.',
+  },
+  {
+    title: 'Phụ huynh không đánh giá được tiến độ',
+    desc: 'Phụ huynh thiếu công cụ theo dõi rõ ràng để biết con đang phát triển đến đâu và cần cải thiện điều gì.',
+  },
+];
+---
+
+<section class="py-12 lg:py-20 px-4 bg-cover bg-center" style={`background-image:url(${problemBg.src});`}>
+  <div class="max-w-4xl mx-auto">
+    <h2 class="tnt-section-title text-center mb-3 lg:mb-4">
+      Vì sao con vẫn chưa tự tin nói tiếng Anh?
+    </h2>
+    <p class="tnt-section-subtitle text-center mb-8 lg:mb-12">
+      Không phải vì con thiếu khả năng, mà vì chưa có đủ môi trường để sử dụng tiếng Anh thực tế.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+      {pains.map(p => (
+        <div class="bg-white border-l-4 border-brand-orange rounded-xl p-6 shadow-sm">
+          <h3 class="tnt-card-title mb-2">{p.title}</h3>
+          <p class="tnt-card-body">{p.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

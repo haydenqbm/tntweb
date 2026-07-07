@@ -1,0 +1,47 @@
+---
+const faqs = [
+  {
+    q: 'Con tôi đang mất gốc tiếng Anh, có học được không?',
+    a: 'Có. Trước khi xếp lớp, học viên sẽ được đánh giá trình độ để xây dựng lộ trình phù hợp. Nhiều học viên bắt đầu từ nền tảng cơ bản và dần tự tin giao tiếp, sử dụng tiếng Anh trong học tập cũng như các kỳ thi Cambridge.',
+  },
+  {
+    q: 'Con tôi nhút nhát, ngại nói tiếng Anh thì sao?',
+    a: 'Đây là tình trạng rất phổ biến ở trẻ em. Giáo viên luôn tạo môi trường học tập thân thiện, khuyến khích các con tham gia từng bước để xây dựng sự tự tin trước khi tập trung vào kỹ năng ngôn ngữ.',
+  },
+  {
+    q: 'Trung tâm có kiểm tra đầu vào không?',
+    a: 'Có. Mỗi học viên đều được đánh giá trình độ trước khi xếp lớp nhằm đảm bảo học đúng cấp độ, đúng mục tiêu và có lộ trình phát triển rõ ràng.',
+  },
+  {
+    q: 'Giáo viên có kinh nghiệm giảng dạy trẻ em không?',
+    a: 'Đội ngũ giáo viên có chuyên môn vững vàng và kinh nghiệm làm việc với học sinh nhiều độ tuổi. Không chỉ dạy kiến thức, giáo viên còn đồng hành, khích lệ và giúp học viên xây dựng sự tự tin trong suốt quá trình học tập.',
+  },
+  {
+    q: 'Học phí như thế nào?',
+    a: 'Học phí phụ thuộc vào độ tuổi, trình độ hiện tại và lộ trình học tập của từng học viên. Phụ huynh vui lòng để lại thông tin để được tư vấn lộ trình phù hợp và nhận báo giá chi tiết.',
+  },
+  {
+    q: 'Phụ huynh có được cập nhật tình hình học tập của con không?',
+    a: 'Có. Trung tâm thường xuyên trao đổi với phụ huynh về tiến độ học tập, sự phát triển của học viên và các mục tiêu tiếp theo để gia đình có thể đồng hành cùng con hiệu quả hơn.',
+  },
+];
+---
+
+<section class="py-12 lg:py-20 px-4 bg-gray-50">
+  <div class="max-w-3xl mx-auto">
+    <h2 class="tnt-section-title text-center mb-8 lg:mb-12">
+      Câu hỏi thường gặp
+    </h2>
+    <div class="space-y-4">
+      {faqs.map(faq => (
+        <details class="bg-white rounded-xl shadow-sm border border-gray-100 group">
+          <summary class="tnt-faq-question flex items-center justify-between px-6 py-4 cursor-pointer list-none">
+            {faq.q}
+            <span class="text-brand-blue ml-4 transition-transform group-open:rotate-180 flex-shrink-0">▼</span>
+          </summary>
+          <div class="tnt-faq-answer px-6 pb-5">{faq.a}</div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

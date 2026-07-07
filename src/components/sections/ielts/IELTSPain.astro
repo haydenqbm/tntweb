@@ -1,0 +1,36 @@
+---
+import problemBg from '../../../assets/banner/problem-framing-background.png';
+const pains = [
+  {
+    title: 'Học nhiều nhưng chưa đúng trọng tâm',
+    desc: 'Dành nhiều thời gian cho ngữ pháp và bài tập, nhưng chưa tập trung vào những tiêu chí quyết định điểm số IELTS.',
+  },
+  {
+    title: 'Thiếu phản hồi cá nhân hóa',
+    desc: 'Writing và Speaking cần được nhận xét chi tiết để nhận ra điểm yếu và cải thiện đúng hướng.',
+  },
+  {
+    title: 'Không có người đồng hành',
+    desc: 'Việc tự học dễ dẫn đến mất động lực, thiếu kỷ luật và khó duy trì tiến độ trong thời gian dài.',
+  },
+];
+---
+
+<section class="py-12 lg:py-20 px-4 bg-cover bg-center" style={`background-image:url(${problemBg.src});`}>
+  <div class="max-w-4xl mx-auto">
+    <h2 class="tnt-section-title text-center mb-3 lg:mb-4">
+      Tại sao bạn vẫn chưa đạt band mục tiêu?
+    </h2>
+    <p class="tnt-section-subtitle text-center mb-8 lg:mb-12">
+      Không phải vì bạn thiếu năng lực, mà vì chiến lược học tập chưa thực sự hiệu quả.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+      {pains.map(p => (
+        <div class="bg-white border-l-4 border-brand-orange-red rounded-xl p-6 shadow-sm">
+          <h3 class="tnt-card-title mb-2">{p.title}</h3>
+          <p class="tnt-card-body">{p.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

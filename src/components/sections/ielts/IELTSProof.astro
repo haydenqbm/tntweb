@@ -1,0 +1,16 @@
+---
+import ResultsCarousel from '../../shared/ResultsCarousel.astro';
+
+const imageModules = import.meta.glob<{ default: ImageMetadata }>(
+  '../../../assets/ielts/feedback/*.jpg',
+  { eager: true }
+);
+const images = Object.values(imageModules).map(m => m.default);
+---
+
+<ResultsCarousel
+  {images}
+  titleHighlighted="Bảng vàng"
+  titlePlain=" IELTS"
+  subtitle="Hàng trăm học viên đã đạt band mục tiêu IELTS tại T&T."
+/>

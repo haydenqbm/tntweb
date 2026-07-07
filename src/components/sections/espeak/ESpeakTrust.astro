@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import founderImg from '../../../assets/banner/card-founder.jpg';
+
+const criteria = [
+  'Tiếng Anh bản ngữ hoặc gần bản ngữ (C2)',
+  'Chứng chỉ TESOL / TEFL quốc tế',
+  'Kiểm tra lý lịch tư pháp',
+  'Tối thiểu 2 năm kinh nghiệm dạy trẻ em',
+];
+---
+
+<section class="py-12 lg:py-20 px-4 bg-white">
+  <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-12 items-center">
+    <Image src={founderImg} alt="Người sáng lập TNT Education" class="w-full h-80 object-cover rounded-2xl" />
+    <div>
+      <p class="tnt-kicker text-brand-blue mb-2">
+        Tiêu chuẩn giáo viên
+      </p>
+      <h2 class="tnt-panel-title mb-4">
+        Chỉ giáo viên đã được kiểm duyệt kỹ
+      </h2>
+      <p class="tnt-card-body mb-4">
+        Qua lớp học quy mô nhỏ, lộ trình cá nhân hóa và sự đồng hành của giáo viên được tuyển chọn kỹ lưỡng, học viên được khuyến khích nói, tương tác và xây dựng sự tự tin từng bước.
+      </p>
+      <p class="tnt-card-body mb-4">
+        Chúng tôi tin rằng khi trẻ đủ tự tin để cất lời, việc học tiếng Anh sẽ trở nên tự nhiên và hiệu quả hơn rất nhiều.
+      </p>
+      <ul class="space-y-2 mb-6">
+        {criteria.map(c => (
+          <li class="flex items-start gap-2 text-sm leading-relaxed text-gray-700">
+            <span class="text-brand-blue font-bold mt-0.5 flex-shrink-0">✓</span>
+            {c}
+          </li>
+        ))}
+      </ul>
+      <div class="flex gap-8">
+        <div class="text-center">
+          <p class="tnt-stat-value text-brand-blue">20+</p>
+          <p class="text-xs text-gray-500 mt-1">Giáo viên</p>
+        </div>
+        <div class="text-center">
+          <p class="tnt-stat-value text-brand-blue">5+</p>
+          <p class="text-xs text-gray-500 mt-1">Quốc gia</p>
+        </div>
+        <div class="text-center">
+          <p class="tnt-stat-value text-brand-blue">1-1</p>
+          <p class="text-xs text-gray-500 mt-1">Học cá nhân hóa</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

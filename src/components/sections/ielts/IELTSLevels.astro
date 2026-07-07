@@ -1,0 +1,95 @@
+---
+import courseBg from '../../../assets/banner/ielts-level-background.png';
+const levels = [
+  {
+    name: 'IELTS Foundation',
+    equiv: 'IELTS 3.0',
+    points: [
+      'Xây dựng nền tảng ngữ pháp và phát âm chuẩn IPA.',
+      'Phát triển vốn từ vựng cơ bản theo chủ đề.',
+      'Hình thành kỹ năng Đọc và Viết nền tảng.',
+    ],
+  },
+  {
+    name: 'IELTS Beginner',
+    equiv: 'IELTS 3.0 - 4.0',
+    points: [
+      'Làm quen với các kỹ năng học thuật như skimming, scanning.',
+      'Mở rộng vốn từ vựng trình độ A2–B1.',
+      'Thực hành Grammar, Vocabulary và Pronunciation vào bài thi.',
+    ],
+  },
+  {
+    name: 'IELTS Junior',
+    equiv: 'IELTS 4.0 - 5.0',
+    points: [
+      'Nắm vững các dạng bài IELTS phổ biến.',
+      'Phát triển kỹ năng Nói theo nhiều chủ đề.',
+      'Luyện viết bài hoàn chỉnh trong điều kiện thi thực tế.',
+    ],
+  },
+  {
+    name: 'IELTS Senior',
+    equiv: 'IELTS 5.0 - 6.0',
+    points: [
+      'Thành thạo chiến lược xử lý các dạng bài IELTS.',
+      'Nâng cao khả năng phát triển ý tưởng và diễn đạt học thuật.',
+      'Làm chủ tiêu chí chấm điểm Speaking và Writing.',
+    ],
+  },
+  {
+    name: 'IELTS Advanced',
+    equiv: 'IELTS 6.0 - 6.5',
+    points: [
+      'Sử dụng linh hoạt cấu trúc ngữ pháp và từ vựng học thuật nâng cao.',
+      'Phát triển tư duy phân tích, lập luận và phản biện.',
+      'Hướng tới mục tiêu IELTS 6.5+ đến 7.5+.',
+    ],
+  },
+  {
+    name: 'IELTS Intensive',
+    equiv: 'IELTS 6.5+',
+    points: [
+      'Ôn luyện chuyên sâu các kỹ năng trọng điểm.',
+      'Tối ưu chiến lược làm bài và quản lý thời gian.',
+      'Tăng tốc chinh phục mục tiêu IELTS cao trong thời gian ngắn.',
+    ],
+  },
+];
+---
+
+<section class="py-12 lg:py-20 px-4 bg-cover bg-center" style={`background-image:url(${courseBg.src});`}>
+  <div class="max-w-4xl mx-auto">
+    <h2 class="tnt-section-title text-center mb-3 lg:mb-4">
+      6 cấp độ — từ mất gốc đến 8.0+
+    </h2>
+    <p class="tnt-section-subtitle text-center mb-8 lg:mb-12">
+      Bắt đầu từ trình độ thực tế của bạn — không học lại những gì đã biết.
+    </p>
+    <div class="space-y-4">
+      {levels.map((l, i) => (
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 flex flex-col sm:flex-row sm:items-start gap-4">
+          <div class="flex-shrink-0 w-10 h-10 rounded-full bg-brand-blue text-white flex items-center justify-center font-bold text-sm">
+            {i + 1}
+          </div>
+          <div class="flex-1">
+            <div class="flex flex-wrap gap-3 items-center mb-2">
+              <h3 class="tnt-card-title">{l.name}</h3>
+              <span class="text-xs font-semibold bg-blue-50 text-brand-blue px-2 py-0.5 rounded-full">
+                {l.equiv}
+              </span>
+            </div>
+            <ul class="space-y-1">
+              {l.points.map(p => (
+                <li class="tnt-card-body flex gap-2">
+                  <span class="text-brand-blue mt-0.5 flex-shrink-0">•</span>
+                  <span>{p}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

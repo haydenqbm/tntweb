@@ -1,0 +1,34 @@
+---
+import MethodSection from '../../shared/MethodSection.astro';
+import img1 from '../../../assets/class-pictures/9.png';
+import img2 from '../../../assets/class-pictures/10.png';
+import img3 from '../../../assets/class-pictures/11.png';
+
+const usps = [
+  {
+    badge: '1-1',
+    title: 'Học 1-1 cá nhân hóa',
+    desc: 'Mỗi học viên được học theo trình độ, mục tiêu và tốc độ tiến bộ riêng.',
+    img: img1,
+  },
+  {
+    badge: 'C2',
+    title: 'Giáo viên nước ngoài',
+    desc: 'Giáo viên bản ngữ phát âm chuẩn, cải thiện phản xạ tự nhiên từ buổi đầu tiên.',
+    img: img2,
+  },
+  {
+    badge: '60\'',
+    title: 'Online — học mọi nơi',
+    desc: 'Mỗi buổi học 60 phút được thiết kế riêng cho từng học viên, tập trung vào giao tiếp thực tế thay vì học thuộc máy móc.',
+    img: img3,
+  },
+];
+---
+
+<MethodSection
+  titleMain="Điều làm nên"
+  titleAccent="E-Speak"
+  subtitle="Không chỉ là một khóa học, mà là một hệ thống phát triển năng lực giao tiếp toàn diện."
+  {usps}
+/>

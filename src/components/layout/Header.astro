@@ -1,0 +1,105 @@
+---
+import originalLogo from '../../assets/logo/original-horizontal.png';
+
+const navLinks = [
+  { label: 'Trang chủ', href: '/' },
+  { label: 'IELTS', href: '/ielts' },
+  { label: '4 Kỹ năng', href: '/4kn' },
+  { label: 'E-Speak', href: '/e-speak' },
+  { label: 'Vinh Danh', href: '/vinh-danh' },
+];
+---
+
+<header class="sticky top-0 z-50 bg-white border-b border-gray-100 shadow-sm relative">
+  <nav class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16 relative">
+
+    <!-- Left: hamburger (mobile) / logo (desktop) -->
+    <div class="flex items-center">
+      <button id="menu-toggle" class="lg:hidden p-2 -ml-2 text-gray-700" aria-label="Mở menu">
+        <span class="hamburger-bar bar-1"></span>
+        <span class="hamburger-bar bar-2"></span>
+        <span class="hamburger-bar bar-3"></span>
+      </button>
+      <a href="/" class="hidden lg:flex items-center">
+        <img src={originalLogo.src} alt="T&T Education SkillUp" class="h-18 lg:h-20 w-auto" />
+      </a>
+    </div>
+
+    <!-- Mobile: logo centered (absolute) | Desktop: nav links -->
+    <a href="/" class="lg:hidden absolute left-1/2 -translate-x-1/2 flex items-center">
+      <img src={originalLogo.src} alt="T&T Education SkillUp" class="h-20 w-auto" />
+    </a>
+    <ul class="hidden lg:flex items-center gap-6 text-sm font-medium text-gray-700">
+      {navLinks.map(link => (
+        <li>
+          <a href={link.href} class="hover:text-brand-blue transition-colors">{link.label}</a>
+        </li>
+      ))}
+    </ul>
+
+    <!-- Right: CTA always visible -->
+    <a
+      href="/#consultation"
+      id="cta-register"
+      class="inline-flex items-center px-4 py-2 text-brand-navy text-sm font-semibold rounded-lg transition-opacity hover:opacity-90"
+      style="background: var(--grad-warm)"
+    >
+      <span class="lg:hidden">Đăng ký</span>
+      <span class="hidden lg:inline">Đăng ký tư vấn</span>
+    </a>
+
+  </nav>
+
+  <div id="mobile-menu" class="hidden lg:hidden absolute left-0 top-full w-81 bg-white border border-gray-100 shadow-lg rounded-br-xl px-4 pb-4">
+    <ul class="flex flex-col gap-3 pt-3 text-sm font-medium text-gray-700">
+      {navLinks.map(link => (
+        <li>
+          <a href={link.href} class="block py-1 hover:text-brand-blue">{link.label}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</header>
+
+<style>
+  .hamburger-bar {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    transform-origin: center;
+  }
+  .bar-1 { margin-bottom: 5px; }
+  .bar-2 { margin-bottom: 5px; }
+
+  #menu-toggle.is-open .bar-1 {
+    transform: translateY(7px) rotate(45deg);
+  }
+  #menu-toggle.is-open .bar-2 {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  #menu-toggle.is-open .bar-3 {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+</style>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  toggle?.addEventListener('click', () => {
+    menu?.classList.toggle('hidden');
+    toggle.classList.toggle('is-open');
+  });
+
+  const cta = document.getElementById('cta-register');
+  cta?.addEventListener('click', (e) => {
+    const target = document.getElementById('consultation');
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+</script>

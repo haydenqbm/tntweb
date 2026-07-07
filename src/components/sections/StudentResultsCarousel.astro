@@ -1,0 +1,18 @@
+---
+import ResultsCarousel from '../shared/ResultsCarousel.astro';
+
+const imageModules = import.meta.glob<{ default: ImageMetadata }>(
+  '../../assets/4kn/*.png',
+  { eager: true }
+);
+const images = Object.entries(imageModules)
+  .sort(([a], [b]) => {
+    const nA = parseInt(a.match(/(\d+)\.png$/)?.[1] ?? '0');
+    const nB = parseInt(b.match(/(\d+)\.png$/)?.[1] ?? '0');
+    return nA - nB;
+  })
+  .map(([, m]) => m.default)
+  .slice(0, 10);
+---
+
+<ResultsCarousel {images} />

@@ -1,0 +1,51 @@
+---
+interface Props {
+  interval?: number;
+  class?: string;
+}
+const { interval = 3500, class: className = '' } = Astro.props;
+---
+
+<div
+  class={`relative overflow-hidden ${className}`}
+  data-carousel
+  data-interval={interval}
+>
+  <div class="flex transition-transform duration-500 ease-in-out" data-carousel-track>
+    <slot />
+  </div>
+  <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2" data-carousel-dots></div>
+</div>
+
+<script>
+  document.querySelectorAll('[data-carousel]').forEach((el) => {
+    const carousel = el as HTMLElement;
+    const track = carousel.querySelector('[data-carousel-track]') as HTMLElement;
+    const dotsEl = carousel.querySelector('[data-carousel-dots]') as HTMLElement;
+    const slides = Array.from(track?.children ?? []) as HTMLElement[];
+    const ms = parseInt(carousel.dataset.interval ?? '3500');
+    let current = 0;
+
+    if (slides.length <= 1) return;
+
+    slides.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.className = `w-2 h-2 rounded-full transition-colors ${i === 0 ? 'bg-brand-blue' : 'bg-gray-300'}`;
+      dot.setAttribute('aria-label', `Slide ${i + 1}`);
+      dot.addEventListener('click', () => goTo(i));
+      dotsEl.appendChild(dot);
+    });
+
+    function goTo(index: number) {
+      current = index;
+      track.style.transform = `translateX(-${current * 100}%)`;
+      dotsEl.querySelectorAll('button').forEach((d, i) => {
+        (d as HTMLElement).className = `w-2 h-2 rounded-full transition-colors ${
+          i === current ? 'bg-brand-blue' : 'bg-gray-300'
+        }`;
+      });
+    }
+
+    setInterval(() => goTo((current + 1) % slides.length), ms);
+  });
+</script>

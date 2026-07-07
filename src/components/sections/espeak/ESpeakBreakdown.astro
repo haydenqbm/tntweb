@@ -1,0 +1,133 @@
+---
+import courseBg from '../../../assets/banner/course-background.png';
+
+const speakingLevels = [
+  { level: 'ESpeak Level 0', equiv: 'A0',          desc: 'Khởi động hành trình giao tiếp tiếng Anh.' },
+  { level: 'ESpeak Level 1', equiv: 'Pre-A1 / A1', desc: 'Tự tin giao tiếp với các chủ đề quen thuộc.' },
+  { level: 'ESpeak Level 2', equiv: 'Pre-A2 / A2', desc: 'Mở rộng phản xạ và khả năng diễn đạt.' },
+  { level: 'ESpeak Level 3', equiv: 'B1',           desc: 'Giao tiếp lưu loát và trình bày ý tưởng rõ ràng.' },
+  { level: 'ESpeak Level 4', equiv: 'B2',           desc: 'Diễn đạt linh hoạt và phát triển quan điểm cá nhân.' },
+  { level: 'ESpeak Level 5', equiv: 'C1',           desc: 'Thuyết trình, tranh luận và giao tiếp học thuật.' },
+  { level: 'ESpeak Level 6', equiv: 'C2',           desc: 'Làm chủ kỹ năng Speaking ở trình độ cao cấp.' },
+];
+
+const cambridgeLevels = [
+  { level: 'Starter',       equiv: 'Pre-A1', desc: 'Xây dựng nền tảng tiếng Anh đầu tiên.' },
+  { level: 'Mover',         equiv: 'A1',     desc: 'Phát triển kỹ năng giao tiếp cơ bản.' },
+  { level: 'Flyer / KET',   equiv: 'A2',     desc: 'Tự tin sử dụng tiếng Anh trong học tập và cuộc sống.' },
+  { level: 'PET',           equiv: 'B1',     desc: 'Giao tiếp độc lập và hiệu quả trong nhiều tình huống.' },
+  { level: 'Upper Inter',   equiv: 'B2',     desc: 'Sử dụng tiếng Anh học thuật một cách vững vàng.' },
+  { level: 'Lower Advance', equiv: 'C1',     desc: 'Nâng cao tư duy và khả năng diễn đạt chuyên sâu.' },
+  { level: 'Advanced',      equiv: 'C2',     desc: 'Làm chủ tiếng Anh trong môi trường quốc tế.' },
+];
+---
+
+<section class="py-12 lg:py-20 px-4 bg-cover bg-center" style={`background-image:url(${courseBg.src});`}>
+  <div class="max-w-3xl mx-auto">
+    <h2 class="tnt-section-title text-center mb-3 lg:mb-4">
+      Lộ trình học tiếng Anh E-Speak
+    </h2>
+    <p class="tnt-section-subtitle text-center mb-8 lg:mb-10">
+      Trung tâm triển khai song song 2 lộ trình dựa theo mục tiêu học viên.
+    </p>
+
+    <!-- Tab buttons -->
+    <div class="flex rounded-xl overflow-hidden border border-gray-200 mb-8 shadow-sm" id="espeak-tabs">
+      <button
+        data-tab="speaking"
+        class="espeak-tab-btn flex-1 py-3 px-4 text-sm font-semibold transition-colors duration-200 flex items-center justify-center gap-2 bg-brand-blue text-white"
+      >
+        </span> Trọng tâm Speaking
+      </button>
+      <button
+        data-tab="cambridge"
+        class="espeak-tab-btn flex-1 py-3 px-4 text-sm font-semibold transition-colors duration-200 flex items-center justify-center gap-2 bg-white text-gray-500"
+      >
+        </span> Chương trình Cambridge
+      </button>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="h-1 bg-gray-200 rounded-full mb-8 overflow-hidden">
+      <div id="espeak-progress" class="h-full bg-brand-blue rounded-full" style="width:0%"></div>
+    </div>
+
+    <!-- Speaking track -->
+    <div id="tab-speaking" class="space-y-3">
+      {speakingLevels.map((l, i) => (
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 flex items-center gap-4">
+          <div class="flex-shrink-0 w-9 h-9 rounded-full bg-brand-blue text-white flex items-center justify-center font-bold text-sm">
+            {i}
+          </div>
+          <div class="flex-1 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
+            <h3 class="tnt-card-title text-sm">{l.level}</h3>
+            <span class="text-xs font-semibold bg-blue-50 text-brand-blue px-2 py-0.5 rounded-full w-fit">{l.equiv}</span>
+          </div>
+          <p class="tnt-card-body text-sm hidden sm:block flex-1 text-right truncate">{l.desc}</p>
+        </div>
+      ))}
+    </div>
+
+    <!-- Cambridge track -->
+    <div id="tab-cambridge" class="space-y-3 hidden">
+      {cambridgeLevels.map((l, i) => (
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 flex items-center gap-4">
+          <div class="flex-shrink-0 w-9 h-9 rounded-full bg-brand-orange text-white flex items-center justify-center font-bold text-sm">
+            {i + 1}
+          </div>
+          <div class="flex-1 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
+            <h3 class="tnt-card-title text-sm">{l.level}</h3>
+            <span class="text-xs font-semibold bg-orange-50 text-brand-orange px-2 py-0.5 rounded-full w-fit">{l.equiv}</span>
+          </div>
+          <p class="tnt-card-body text-sm hidden sm:block flex-1 text-right truncate">{l.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const INTERVAL = 5000;
+  let current: 'speaking' | 'cambridge' = 'speaking';
+  let progress = 0;
+  let animFrame: number;
+  let lastTime: number | null = null;
+
+  const tabs = ['speaking', 'cambridge'] as const;
+  const btnSpeaking = document.querySelector('[data-tab="speaking"]') as HTMLButtonElement;
+  const btnCambridge = document.querySelector('[data-tab="cambridge"]') as HTMLButtonElement;
+  const panelSpeaking = document.getElementById('tab-speaking')!;
+  const panelCambridge = document.getElementById('tab-cambridge')!;
+  const progressBar = document.getElementById('espeak-progress')!;
+
+  function activate(tab: 'speaking' | 'cambridge') {
+    current = tab;
+    progress = 0;
+    lastTime = null;
+
+    btnSpeaking.className = `espeak-tab-btn flex-1 py-3 px-4 text-sm font-semibold transition-colors duration-200 flex items-center justify-center gap-2 ${tab === 'speaking' ? 'bg-brand-blue text-white' : 'bg-white text-gray-500'}`;
+    btnCambridge.className = `espeak-tab-btn flex-1 py-3 px-4 text-sm font-semibold transition-colors duration-200 flex items-center justify-center gap-2 ${tab === 'cambridge' ? 'bg-brand-orange text-white' : 'bg-white text-gray-500'}`;
+
+    panelSpeaking.classList.toggle('hidden', tab !== 'speaking');
+    panelCambridge.classList.toggle('hidden', tab !== 'cambridge');
+  }
+
+  function tick(ts: number) {
+    if (lastTime === null) lastTime = ts;
+    progress += (ts - lastTime) / INTERVAL * 100;
+    lastTime = ts;
+    progressBar.style.width = Math.min(progress, 100) + '%';
+
+    if (progress >= 100) {
+      const next = tabs[(tabs.indexOf(current) + 1) % tabs.length];
+      activate(next);
+    }
+
+    animFrame = requestAnimationFrame(tick);
+  }
+
+  btnSpeaking.addEventListener('click', () => activate('speaking'));
+  btnCambridge.addEventListener('click', () => activate('cambridge'));
+
+  animFrame = requestAnimationFrame(tick);
+</script>

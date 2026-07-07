@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-blue: #2859ed;
+  --color-brand-orange: #f58621;
+  --color-brand-orange-red: #E85D04;
+  --color-brand-navy: #0c287b;
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-serif: 'Playfair Display', serif;
+  --font-display: 'Playfair Display', serif;
+  --grad-warm: linear-gradient(135deg, #ffde59, #f58621);
+  --grad-cool: linear-gradient(135deg, #5bace6, #2859ed, #1732bf);
+  --grad-navy: linear-gradient(135deg, #0c287b, #041f60);
+  --grad-brand: linear-gradient(135deg, #2859ed, #f58621);
+}
+
+@layer base {
+  html {
+    font-family: Inter, system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+  body {
+    color: var(--color-gray-900, #111827);
+    background-color: white;
+  }
+}
+
+@layer components {
+  .tnt-section-title {
+    @apply font-serif text-3xl sm:text-4xl font-extrabold leading-tight text-brand-navy;
+  }
+
+  .tnt-section-title-inverse {
+    @apply font-serif text-3xl sm:text-4xl font-extrabold leading-tight text-white;
+  }
+
+  .tnt-panel-title {
+    @apply font-serif text-3xl font-extrabold leading-tight text-brand-navy;
+  }
+
+  .tnt-section-subtitle {
+    @apply text-base leading-relaxed text-gray-500;
+  }
+
+  .tnt-section-subtitle-inverse {
+    @apply text-base leading-relaxed text-white/65;
+  }
+
+  .tnt-card-title {
+    @apply text-base font-bold leading-snug text-brand-navy;
+  }
+
+  .tnt-card-body {
+    @apply text-sm leading-relaxed text-gray-600;
+  }
+
+  .tnt-kicker {
+    @apply text-sm font-semibold uppercase tracking-widest;
+  }
+
+  .tnt-stat-value {
+    @apply text-3xl font-extrabold leading-tight;
+  }
+
+  .tnt-stat-label {
+    @apply text-xs leading-snug text-gray-500;
+  }
+
+  .tnt-faq-question {
+    @apply font-semibold leading-snug text-brand-navy;
+  }
+
+  .tnt-faq-answer {
+    @apply text-sm leading-relaxed text-gray-600;
+  }
+
+  .tnt-cta-title {
+    @apply font-serif text-3xl sm:text-4xl font-extrabold leading-tight;
+  }
+
+  .tnt-cta-subtitle {
+    @apply text-base leading-relaxed text-blue-100;
+  }
+
+  .tnt-method-title {
+    @apply font-serif text-3xl sm:text-4xl font-extrabold leading-tight text-white;
+  }
+
+  .tnt-method-subtitle {
+    @apply text-base leading-relaxed text-white/65;
+  }
+
+  .heading-ampersand {
+    font-family: 'Times New Roman', Times, serif, sans-serif;
+  }
+}
+
+@layer utilities {
+  .font-playfair {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+  }
+}
